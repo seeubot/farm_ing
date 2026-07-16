@@ -9,8 +9,7 @@ export default function handler(req, res) {
     return res.redirect(302, `agriagent://auth?error=Missing parameters`);
   }
 
-  const koyebUrl = process.env.KOYEB_URL || 'https://honest-mercedes-school1660440-a2fe48e2.koyeb.app';
   const queryString = new URLSearchParams(req.query).toString();
 
-  return res.redirect(302, `${koyebUrl}/api/auth/google-mobile/callback?${queryString}`);
+  return res.redirect(302, `https://honest-mercedes-school1660440-a2fe48e2.koyeb.app/api/auth/google-mobile/callback?${queryString}`);
 }
