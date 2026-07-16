@@ -1,15 +1,20 @@
 export default function handler(req, res) {
-  const { code, state: codeVerifier, error: googleError } = req.query;
+  const { code, state, error } = req.query;
 
-  if (googleError) {
-    return res.redirect(302, `agriagent://auth?error=${encodeURIComponent(googleError)}`);
+  if (error) {
+    return res.redirect(302, `agriagent://auth?error=${encodeURIComponent(error)}`);
   }
 
-  if (!code || !codeVerifier) {
-    return res.redirect(302, `agriagent://auth?error=Missing parameters`);
+  if (!code) {
+    return res.redirect(302, `agriagent://auth?error=Missing code parameter`);
   }
 
-  const queryString = new URLSearchParams(req.query).toString();
+  const params = new URLSearchParams();
+  if (code) params.append('code', code);
+  if (state) params.append('state', state);
 
-  return res.redirect(302, `https://honest-mercedes-school1660440-a2fe48e2.koyeb.app/api/auth/google-mobile/callback?${queryString}`);
+  const redirectUrl = `https://honest-mercedes-school1660440-a2fe48e2.koyeb.app/api/auth/google-mobile/callback?${params.toString()}`;
+
+  res.writeHead(302, { Location: redirectUrl });
+  res.end();
 }
